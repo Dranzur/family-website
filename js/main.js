@@ -271,7 +271,7 @@
       setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 800); }, 7000);
       try { localStorage.setItem("familyAchv", "1"); } catch (e) {}
     };
-    if (location.search.includes("achv=1") || !seen) {
+    if (introActive || location.search.includes("achv=1")) {
       if (introActive) window.addEventListener("intro-done", () => setTimeout(showAchv, 900), { once: true });
       else setTimeout(showAchv, 1800);
     }
